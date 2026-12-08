@@ -1,0 +1,17 @@
+# kube-prometheus-stack on single-node k3s.
+grafana:
+  adminPassword: admin
+alertmanager:
+  enabled: false
+prometheus:
+  prometheusSpec:
+    retention: 7d
+# k3s runs these inside one process; their default scrape targets fail.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false
